@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Logout</title>
+<style>
+:root{
+    --bg:#BEE3DB;
+    --card:#ffffff;
+    --btn:#2C7A7B;
+    --btn-hover:#1F5A5C;
+    --text:#1A202C;
+    --accent:#48BB78;
+}
+
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    background:linear-gradient(135deg,#BEE3DB,#A8D5BA);
+    animation:bgAnim 6s infinite alternate;
+    overflow:hidden;
+}
+
+@keyframes bgAnim{
+    0%{background:linear-gradient(135deg,#BEE3DB,#A8D5BA);}
+    50%{background:linear-gradient(135deg,#A8D5BA,#BEE3DB);}
+    100%{background:linear-gradient(135deg,#BEE3DB,#A8D5BA);}
+}
+
+.card{
+    background:var(--card);
+    padding:30px 40px;
+    border-radius:20px;
+    box-shadow:0 8px 30px rgba(0,0,0,0.15);
+    text-align:center;
+    max-width:400px;
+    width:90%;
+    animation:fadeIn 1s ease-out;
+    position:relative;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(-20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+.card h2{
+    margin-bottom:15px;
+    color:var(--accent);
+    font-size:26px;
+}
+
+.card p{
+    margin-bottom:25px;
+    color:var(--text);
+    line-height:1.5;
+    font-size:16px;
+}
+
+.card button{
+    padding:12px 25px;
+    font-size:16px;
+    border:none;
+    border-radius:10px;
+    background:var(--btn);
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+    font-weight:600;
+    box-shadow:0 4px 12px rgba(0,0,0,0.2);
+}
+
+.card button:hover{
+    background:var(--btn-hover);
+    transform:scale(1.05);
+}
+
+.emoji{
+    font-size:60px;
+    margin-bottom:10px;
+    display:block;
+    animation:wave 1.5s infinite;
+    transform-origin: 70% 70%;
+}
+
+@keyframes wave{
+    0%{transform: rotate(0deg);}
+    15%{transform: rotate(15deg);}
+    30%{transform: rotate(-10deg);}
+    45%{transform: rotate(15deg);}
+    60%{transform: rotate(-10deg);}
+    75%{transform: rotate(12deg);}
+    100%{transform: rotate(0deg);}
+}
+
+.confetti{
+    position:absolute;
+    width:8px;
+    height:8px;
+    background:var(--accent);
+    pointer-events:none;
+    opacity:0.9;
+    animation:fall 2s linear forwards;
+}
+
+@keyframes fall{
+    0%{transform:translateY(0) rotate(0deg);}
+    100%{transform:translateY(300px) rotate(360deg); opacity:0;}
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+    <span class="emoji">👋</span>
+    <h2>Logout Berhasil!</h2>
+    <p>Terima kasih telah menggunakan aplikasi ini.<br>
+    Semoga hari Anda menyenangkan! 😊</p>
+    <button onclick="kembali(event)">Kembali ke Login</button>
+</div>
+
+<script>
+function kembali(e){
+    // Confetti
+    for(let i=0;i<30;i++){
+        let c = document.createElement('div');
+        c.className='confetti';
+        c.style.left=(e.clientX + Math.random()*40 - 20) + 'px';
+        c.style.background='hsl(' + Math.random()*360 + ', 70%, 50%)';
+        c.style.animationDuration=(1+Math.random()*1.5)+'s';
+        document.body.appendChild(c);
+        setTimeout(()=>{c.remove();},2000);
+    }
+
+    // Arahkan kembali ke halaman login (index.html)
+    setTimeout(()=>{
+        window.location.href = "index.html";
+    },800);
+}
+</script>
+
+</body>
+</html>

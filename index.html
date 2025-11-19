@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login Jurnal Kelas</title>
+<style>
+:root {
+    --menu-color: #2a8f8f;       /* Biru Laut / Teal */
+    --icon-color: #98ff98;       /* Hijau Mint / Sage */
+    --card-bg: #a0e7e5;          /* Biru Muda / Aqua */
+    --btn-color: #d2b48c;        /* Cokelat Muda / Taupe */
+    --accent: #006666;           /* Biru Teal untuk aksen */
+    --notif-success: #ffb347;    /* Kuning Jeruk / Peach */
+    --notif-error: #ff6961;      /* Merah terang untuk error */
+}
+
+body {
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    background: linear-gradient(135deg, #2a8f8f, #a0e7e5);
+}
+
+/* Kartu login */
+.login-card {
+    background: var(--card-bg);
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.3);
+    text-align:center;
+    width:320px;
+    position:relative;
+    transition: all 0.3s ease;
+}
+
+/* Ikon buku modern dengan floating */
+.book-icon {
+    font-size:100px;
+    color: var(--icon-color);
+    margin-bottom:20px;
+    animation: float 3s ease-in-out infinite alternate;
+    text-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+@keyframes float {
+    0% { transform: translateY(0px) rotate(-2deg); }
+    50% { transform: translateY(-15px) rotate(2deg); }
+    100% { transform: translateY(0px) rotate(-2deg); }
+}
+
+/* INPUT DIPERBESAR TANPA MENGUBAH TAMPILAN */
+.login-card input {
+    width: 92%;               /* sedikit lebih lebar */
+    padding: 16px;            /* diperbesar */
+    margin:12px 0;            /* jarak sedikit ditambah */
+    border-radius:14px;       /* radius sedikit lebih besar */
+    border:1px solid var(--accent);
+    font-size:17px;           /* font lebih besar */
+    transition: all 0.3s ease;
+}
+
+.login-card input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 10px rgba(0,102,102,0.3);
+    outline: none;
+}
+
+/* Tombol */
+.login-card button {
+    width: 95%;
+    padding:14px;
+    margin-top:15px;
+    border:none;
+    border-radius:10px;
+    background: var(--btn-color);
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.login-card button:hover {
+    background: #bfa174;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* Notifikasi */
+.notification {
+    margin-top:10px;
+    padding:10px;
+    border-radius:10px;
+    display:none;
+    font-weight:bold;
+    width: 90%;
+    margin-left:auto;
+    margin-right:auto;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+}
+
+h2 {
+    color: var(--menu-color);
+    margin-bottom:20px;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+}
+</style>
+</head>
+<body>
+
+<div class="login-card">
+    <div class="book-icon">📖</div>
+    <h2>Login Jurnal Kelas</h2>
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+    <button onclick="login()">Login</button>
+    <div id="notif" class="notification"></div>
+</div>
+
+<script>
+const USER = "admin";
+const PASS = "12345";
+
+function login() {
+    const user = document.getElementById("username").value.trim();
+    const pass = document.getElementById("password").value.trim();
+    const notif = document.getElementById("notif");
+
+    if (user === USER && pass === PASS) {
+        notif.innerHTML = "Login Berhasil!";
+        notif.style.background = "var(--notif-success)";
+        notif.style.color = "white";
+        notif.style.display = "block";
+localStorage.setItem("logged", "true");
+
+        setTimeout(() => {
+            window.location.href = "dasboard.html";
+        }, 1000);
+
+    } else {
+        notif.innerHTML = "Username atau Password salah!";
+        notif.style.background = "var(--notif-error)";
+        notif.style.color = "white";
+        notif.style.display = "block";
+    }
+}
+</script>
+
+</body>
+</html>

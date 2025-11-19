@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jurnal Kelas</title>
+
+<!-- ===== FONT PREMIUM ===== -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --menu:#2C7A7B; --btn:#C8A165; --bg:#BEE3DB;
+  --primary:#262c2c; --edit:#2C7A7B; --hapus:#F6AD55; --text:#1A202C;
+}
+
+/* FONT PREMIUM */
+body{
+  margin:0;
+  font-family:'Poppins', sans-serif;
+  display:flex;
+  background:var(--bg);
+  font-size:17px;
+}
+h2, h1, h3 { font-family: 'Playfair Display', serif; }
+
+/* SIDEBAR */
+.sidebar{
+  width:250px;background:var(--menu);height:100vh;color:white;
+  padding-top:20px;position:fixed;font-size:18px;
+}
+.sidebar h2{
+  text-align:center;margin-bottom:30px;font-weight:700;font-size:22px;
+  font-family:'Playfair Display', serif;
+}
+.sidebar a{
+  display:block;padding:17px 22px;color:white;text-decoration:none;transition:0.3s;
+  font-size:17px;font-weight:500;
+}
+.sidebar a:hover{background:#1C5C5D;}
+
+/* KONTEN */
+.content{
+  margin-left:250px;padding:30px;width:calc(100% - 250px);
+}
+.content h2{font-size:26px;font-family:'Playfair Display', serif;}
+
+/* CARD INPUT */
+.card{
+  background:hsl(181, 36%, 52%);
+  padding:25px;
+  border-radius:15px;
+  box-shadow:0 6px 20px rgba(0,0,0,0.1);
+  margin-bottom:20px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.card input, .card select{
+  padding:8px;font-size:16px;border-radius:6px;border:1px solid var(--primary);
+  font-family:'Poppins', sans-serif;
+}
+.card button{
+  padding:8px 15px;font-size:16px;border-radius:6px;
+  background:var(--btn);color:white;border:none;
+  cursor:pointer;font-weight:600;transition:0.3s;
+}
+.card button:hover{background:var(--primary);}
+
+/* TABEL DARK PREMIUM */
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin-top:20px;
+  background:hsl(181, 36%, 52%);
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:0 4px 16px rgba(0,0,0,0.3);
+  font-size:17px;
+}
+th{
+  background:#1f7b7b;
+  color:#ece9e4;
+  padding:14px;
+  text-align:center;
+  font-size:18px;
+  font-family:'Playfair Display', serif;
+}
+td{
+  padding:12px;
+  text-align:center;
+  border-bottom:1px solid #444;
+  color:white;
+  font-size:17px;
+  font-family:'Poppins', sans-serif;
+}
+tr:hover{background:#3d4a4a;}
+
+.aksi button{
+  padding:7px 12px;
+  font-size:16px;
+  margin:2px;
+  border-radius:6px;
+  cursor:pointer;
+  font-weight:600;
+  color:white;
+  transition:0.3s;
+  font-family:'Poppins', sans-serif;
+}
+.aksi .hapus{background:var(--hapus);}
+.aksi .hapus:hover{background:#D69E2E;}
+.aksi .edit{background:var(--edit);}
+.aksi .edit:hover{background:#1F5A5C;}
+
+/* NOTIFIKASI */
+.notif{
+  position:fixed;top:20px;right:20px;
+  padding:14px 22px;border-radius:8px;
+  color:white;font-weight:600;display:none;
+  font-size:17px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.2);
+  z-index:999;
+}
+.notif.sukses{background:#48BB78;}
+.notif.error{background:#F6AD55;}
+
+/* WATERMARK */
+.watermark{
+  position: fixed;
+  bottom: 2cm;
+  right: 2cm;
+  font-size: 22px;
+  color: rgba(0,0,0,0.15);
+  font-weight:700;
+  pointer-events:none;
+  z-index:1000;
+  user-select:none;
+  font-family:'Playfair Display', serif;
+}
+</style>
+</head>
+
+<body>
+<div class="sidebar">
+<h2>Menu</h2>
+<a href="dasboard.html"><span class="icon">📊</span> Dashboard</a>
+<a href="jadwal_pelajaran.html"><span class="icon">🗓️</span> Jadwal Pelajaran</a>
+<a href="daftar_siswa.html"><span class="icon">📚</span> Daftar Siswa</a>
+<a href="absensi.html"><span class="icon">📝</span> Absensi</a>
+<a href="jurnal_kelas.html"><span class="icon">📖</span> Jurnal Kelas</a>
+<a href="rekap_absensi.html"><span class="icon">📅</span> Rekap Absensi</a>
+<a href="logout.html"><span class="icon">🚪</span> Logout</a>
+</div>
+
+<div class="content">
+<h2>Jurnal Kelas</h2>
+
+<div class="card">
+<label>Tanggal:</label>
+<input type="date" id="tanggal" onchange="autoHari()">
+<label>Hari:</label>
+<input type="text" id="hari" readonly style="width:120px;">
+<br>
+<label>Jam:</label>
+<select id="jam" onchange="autoIsi()"></select>
+<label>Mapel:</label>
+<select id="mapel" onchange="autoIsi()"></select>
+<label>Guru:</label>
+<select id="guru" onchange="autoIsi()"></select>
+<label>Materi:</label>
+<input type="text" id="materi" placeholder="Materi" style="width:200px;">
+<button onclick="tambahJurnal()">Tambah</button>
+</div>
+
+<table>
+<thead>
+<tr>
+<th>Tanggal</th>
+<th>Hari</th>
+<th>Jam</th>
+<th>Mapel</th>
+<th>Guru</th>
+<th>Materi</th>
+<th>Aksi</th>
+</tr>
+</thead>
+<tbody id="jurnalTable"></tbody>
+</table>
+</div>
+
+<div class="notif" id="notif"></div>
+<div class="watermark">#HQSMKIS2025</div>
+
+<script>
+let notif=document.getElementById("notif");
+function showNotif(msg,type){notif.textContent=msg;notif.className="notif "+type;notif.style.display="block";setTimeout(()=>{notif.style.display="none";},2500);}
+
+let jadwal=JSON.parse(localStorage.getItem("jadwalPelajaran"))||[];
+let jurnal=JSON.parse(localStorage.getItem("jurnal"))||[];
+
+function autoHari(){
+    let t=document.getElementById("tanggal").value;
+    if(t){
+        let d=new Date(t);
+        let hariArr=["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+        document.getElementById("hari").value=hariArr[d.getDay()];
+        isiPilihan();
+    }
+}
+
+function isiPilihan(){
+    let h=document.getElementById("hari").value;
+    let jamSelect=document.getElementById("jam");
+    let mapelSelect=document.getElementById("mapel");
+    let guruSelect=document.getElementById("guru");
+    jamSelect.innerHTML='<option value="">-- Pilih Jam --</option>';
+    mapelSelect.innerHTML='<option value="">-- Pilih Mapel --</option>';
+    guruSelect.innerHTML='<option value="">-- Pilih Guru --</option>';
+    jadwal.filter(j=>j.hari===h).forEach(j=>{
+        jamSelect.innerHTML+=`<option value="${j.jam}">${j.jam}</option>`;
+        mapelSelect.innerHTML+=`<option value="${j.mapel}">${j.mapel}</option>`;
+        guruSelect.innerHTML+=`<option value="${j.guru}">${j.guru}</option>`;
+    });
+}
+
+function autoIsi(){
+    let jam=document.getElementById("jam").value;
+    let mapel=document.getElementById("mapel").value;
+    let guru=document.getElementById("guru").value;
+    let h=document.getElementById("hari").value;
+    let j=jadwal.find(j=>j.hari===h && (j.jam===jam || j.mapel===mapel || j.guru===guru));
+    if(j){
+        document.getElementById("jam").value=j.jam;
+        document.getElementById("mapel").value=j.mapel;
+        document.getElementById("guru").value=j.guru;
+    }
+}
+
+function tampilkanJurnal(){
+    let tbody=document.getElementById("jurnalTable");
+    tbody.innerHTML="";
+    for(let i=jurnal.length-1;i>=0;i--){
+        let j=jurnal[i];
+        tbody.innerHTML+=`<tr>
+            <td>${j.tanggal}</td>
+            <td>${j.hari}</td>
+            <td>${j.jam}</td>
+            <td>${j.mapel}</td>
+            <td>${j.guru}</td>
+            <td>${j.materi}</td>
+            <td class="aksi">
+                <button class="edit" onclick="editJurnal(${i})">Edit</button>
+                <button class="hapus" onclick="hapusJurnal(${i})">Hapus</button>
+            </td>
+        </tr>`;
+    }
+}
+
+function tambahJurnal(){
+    let tanggal=document.getElementById("tanggal").value;
+    let hari=document.getElementById("hari").value;
+    let jam=document.getElementById("jam").value;
+    let mapel=document.getElementById("mapel").value;
+    let guru=document.getElementById("guru").value;
+    let materi=document.getElementById("materi").value;
+    if(!tanggal || !hari || !jam || !mapel || !guru || !materi){showNotif("Isi semua data!",'error');return;}
+    if(jurnal.some(j=>j.hari===hari && j.jam===jam && j.mapel===mapel && j.guru===guru && j.materi===materi)){
+        showNotif("Data duplikat tidak diperbolehkan!",'error'); return;
+    }
+    jurnal.push({tanggal,hari,jam,mapel,guru,materi});
+    localStorage.setItem("jurnal",JSON.stringify(jurnal));
+    tampilkanJurnal();
+    showNotif("Jurnal berhasil ditambahkan!",'sukses');
+    document.getElementById("materi").value="";
+}
+
+function hapusJurnal(i){
+    jurnal.splice(i,1);
+    localStorage.setItem("jurnal",JSON.stringify(jurnal));
+    tampilkanJurnal();
+    showNotif("Jurnal dihapus!",'error');
+}
+
+function editJurnal(i){
+    let j=jurnal[i];
+    let tanggal=prompt("Edit Tanggal",j.tanggal);
+    let materi=prompt("Edit Materi",j.materi);
+    if(tanggal && materi){
+        if(jurnal.some((x,idx)=>idx!==i && x.hari===j.hari && x.jam===j.jam && x.mapel===j.mapel && x.guru===j.guru && x.materi===materi)){
+            showNotif("Data duplikat tidak diperbolehkan!",'error'); return;
+        }
+        jurnal[i].tanggal=tanggal;
+        jurnal[i].materi=materi;
+        localStorage.setItem("jurnal",JSON.stringify(jurnal));
+        tampilkanJurnal();
+        showNotif("Jurnal berhasil diperbarui!",'sukses');
+    }
+}
+
+tampilkanJurnal();
+</script>
+</body>
+</html>
